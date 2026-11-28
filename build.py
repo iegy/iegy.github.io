@@ -89,7 +89,9 @@ def win_line(d):
     """لو للتطبيق نسخة ويندوز: سطر صغير برابطها تحت معلومات الأندرويد."""
     w = d.get("win")
     if not w: return ''
-    return (f'<br>ويندوز: <a href="{w["url"]}" download>حمّل Hisn-Setup.exe</a> · '
+    store = (f'<a href="{w["store"]}" target="_blank" rel="noopener">من Microsoft Store ↗</a> · أو '
+             if w.get("store") else '')
+    return (f'<br>ويندوز: {store}<a href="{w["url"]}" download>حمّل Hisn-Setup.exe</a> · '
             f'الإصدار {w["version"]} · {w["size"]}')
 
 
@@ -615,14 +617,23 @@ def case(p, prev, nxt):
                     'ده عادي في أي تطبيق مش نازل من المتجر. اضغط «السماح» وكمّل.</span>')
             w = d.get("win")
             if w:
-                hero_btn = (f'<a href="{d["url"]}" class="btn btn-primary" download>'
-                            f'حمّل {d["name"]} لأندرويد ⬇</a>\n      '
-                            f'<a href="{w["url"]}" class="btn btn-primary" download>'
+                win_btns = (f'<a href="{w["url"]}" class="btn btn-primary" download>'
                             f'حمّل {d["name"]} لويندوز ⬇</a>')
-                note = (f'<br>ويندوز: الإصدار {w["version"]} · {w["size"]} · ويندوز 10 أو أحدث، وبيحدّث نفسه لوحده.'
-                        + note +
-                        '<span>على ويندوز: لو ظهرت رسالة «حمى Windows جهاز الكمبيوتر» اضغط «مزيد من المعلومات» '
-                        'ثم «تشغيل على أي حال» — البرنامج لسه من غير توقيع رقمي.</span>')
+                win_note = ('<span>على ويندوز: لو ظهرت رسالة «حمى Windows جهاز الكمبيوتر» اضغط «مزيد من المعلومات» '
+                            'ثم «تشغيل على أي حال» — المثبّت المباشر لسه من غير توقيع رقمي.</span>')
+                if w.get("store"):
+                    # المتجر هو الأساسي لويندوز، والمثبّت المباشر خيار تاني
+                    win_btns = (f'<a href="{w["store"]}" class="btn btn-primary" target="_blank" rel="noopener">'
+                                f'حمّل {d["name"]} لويندوز من Microsoft Store ↗</a>\n      '
+                                f'<a href="{w["url"]}" class="btn btn-primary" download>'
+                                f'أو المثبّت المباشر (EXE) ⬇</a>')
+                    win_note = ('<span>على ويندوز: نسخة المتجر بتتثبّت وتتحدّث من المتجر نفسه ومن غير أي تحذير. '
+                                'ولو نزّلت المثبّت المباشر وظهرت رسالة «حمى Windows جهاز الكمبيوتر» اضغط «مزيد من المعلومات» '
+                                'ثم «تشغيل على أي حال» — المثبّت المباشر لسه من غير توقيع رقمي.</span>')
+                hero_btn = (f'<a href="{d["url"]}" class="btn btn-primary" download>'
+                            f'حمّل {d["name"]} لأندرويد ⬇</a>\n      ' + win_btns)
+                note = (f'<br>ويندوز: الإصدار {w["version"]} · {w["size"]} · ويندوز 10 أو أحدث.'
+                        + note + win_note)
         install_note = f'''    <div class="install-note">
       <b>مجاني بالكامل</b> — نسخة كاملة من غير إعلانات ولا علامة مائية ولا اشتراك.
       {dl_info(d, "لأجهزة أندرويد")}.

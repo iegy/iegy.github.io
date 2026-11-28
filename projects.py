@@ -558,6 +558,7 @@ DOWNLOADS = {
         # نسخة ويندوز: الرابط ده دايمًا بيجيب أحدث مثبّت.
         "win": {
             "url":     "https://github.com/egytop/H-releases/releases/latest/download/Hisn-Setup.exe",
+            "store":   "https://apps.microsoft.com/detail/9n3l1r9qh525",
             "version": "2.32.0",
             "size":    "199 ميجا",
         },
