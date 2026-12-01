@@ -562,7 +562,7 @@ DOWNLOADS = {
         "win": {
             "url":     "https://github.com/egytop/H-releases/releases/latest/download/Hisn-Setup.exe",
             "store":   "https://apps.microsoft.com/detail/9n3l1r9qh525",
-            "version": "2.33.0",
+            "version": "2.33.1",
             "size":    "199 ميجا",
         },
     },
