@@ -91,7 +91,7 @@ def win_line(d):
     if not w: return ''
     store = (f'<a href="{w["store"]}" target="_blank" rel="noopener">من Microsoft Store ↗</a> · أو '
              if w.get("store") else '')
-    return (f'<br>ويندوز: {store}<a href="{w["url"]}" download>حمّل Hisn-Setup.exe</a> · '
+    return (f'<br>ويندوز: {store}<a href="{w["url"]}" download>حمّل {w.get("file","Hisn-Setup.exe")}</a> · '
             f'الإصدار {w["version"]} · {w["size"]}')
 
 

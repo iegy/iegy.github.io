@@ -577,9 +577,16 @@ DOWNLOADS = {
     "cassette": {
         "url":     "https://github.com/iegy/mp/releases/latest/download/Cassette.apk",
         "name":    "كاسيت",
-        "version": "1.5.5",
+        "version": "1.5.6",
         "size":    "29 ميجا",
-        "line":    "مشغّل صوت وفيديو بشكل الكاسيت والـVHS بمحركين ومعادل وترجمات — وفيه نسخة ويندوز من iegy.net/mp.",
+        "line":    "مشغّل صوت وفيديو بشكل الكاسيت والـVHS بمحركين ومعادل وترجمات — وفيه نسخة ويندوز على Microsoft Store.",
+        "win": {
+            "url":     "https://github.com/iegy/mp/releases/latest/download/Cassette-Windows-Setup.exe",
+            "store":   "https://apps.microsoft.com/detail/9pb2kkqs6ql5",
+            "version": "1.5.6",
+            "size":    "206 ميجا",
+            "file":    "Cassette-Windows-Setup.exe",
+        },
     },
     "screenmo": {
         "url":      "https://apps.microsoft.com/detail/9p99lq0hvw6h",
