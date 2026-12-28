@@ -124,6 +124,14 @@ def work_card(p, idx=None):
 
 # قسم التطبيقات المجانية — بيتبني تلقائيًا من كل مشروع فيه "gift":True.
 # ضيف تطبيق تالت في projects.py والقسم هيوسّع نفسه من غير ما تلمس الملف ده.
+def official_line(p):
+    """رابط الموقع الرسمي للتطبيق (لو ليه موقع): "official": (الرابط, الكلام) في projects.py."""
+    if not p.get("official"):
+        return ""
+    url, label = p["official"]
+    return f'          <small dir="rtl"><a class="link-out" href="{url}">{label}</a></small>\n'
+
+
 def _gift_card(p):
     d = DOWNLOADS[p["slug"]]
     return f'''      <article class="app reveal">
@@ -138,7 +146,7 @@ def _gift_card(p):
             <a href="work-{p['slug']}.html" class="btn btn-outline">التفاصيل</a>
           </div>
           <small>{dl_info(d)}{win_line(d)}</small>
-        </div>
+{official_line(p)}        </div>
       </article>'''
 
 
@@ -643,6 +651,11 @@ def case(p, prev, nxt):
         hero_btn = (f'<a href="{p["url"]}" class="btn btn-primary" target="_blank" '
                     f'rel="noopener">زيارة المشروع ↗</a>')
         install_note = ''
+    if p.get("official"):
+        # التطبيق ليه موقع رسمي: هو الزرار الأساسي، والتحميل المباشر جنبه
+        url, label = p["official"]
+        hero_btn = (f'<a href="{url}" class="btn btn-primary">{label}</a>\n      '
+                    + hero_btn.replace("btn-primary", "btn-outline"))
     points = "\n".join(f'      <li>{x}</li>' for x in p["points"])
     stack = "".join('<span class="tag">%s</span>' % t for t in p["stack"])
     nav = []
@@ -698,7 +711,7 @@ def case(p, prev, nxt):
 {CTA}
 '''
     ld = {"@context": "https://schema.org", "@type": "CreativeWork",
-          "name": p["title"], "description": p["excerpt"],
+          "name": p["title"], "description": re.sub(r"<[^>]+>", "", p["excerpt"]),
           "url": p["url"] or (SITE + f"work-{p['slug']}.html"),
           "author": {"@type": "Person", "name": "محمد حسين"},
           "image": SITE + f"cover-{p['slug']}.webp",
@@ -859,6 +872,10 @@ def extras(pages):
         f'  <url><loc>{SITE if s=="index.html" else SITE+s}</loc><lastmod>{date.today().isoformat()}</lastmod><changefreq>monthly</changefreq>'
         f'<priority>{"1.0" if s=="index.html" else "0.8" if not s.startswith("work-") else "0.7"}</priority></url>'
         for s in pages if s != "404.html")
+    # مواقع تطبيقات ليها ريبو لوحدها تحت نفس الدومين (robots.txt والـ sitemap بيتقروا من هنا بس)
+    urls += "".join(
+        f'\n  <url><loc>{SITE}{s}</loc><lastmod>{date.today().isoformat()}</lastmod><changefreq>weekly</changefreq>'
+        '<priority>0.9</priority></url>' for s in ("H/", "H/en/"))
     open(os.path.join(HERE, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n')
