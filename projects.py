@@ -415,7 +415,7 @@ PROJECTS = [
    "<b>البيانات بأمان:</b> كل ملف مهم ليه نسخة سليمة بيرجع لها حصن لو حصل تلف، وكلمات السر بترجع من النسخة الاحتياطية لو قفل الشاشة اتشال.",
    "<b>النسخ الحالية:</b> أندرويد 1.25.1 وويندوز 2.36.0 Stable، وبيتحدّثوا من جوه البرنامج.",
  ],
- "result":"<a href='https://iegy.net/H/' style='text-decoration:underline'>متصفح حصن</a> منشور مجانًا لأندرويد وويندوز على موقعه الرسمي <a href='https://iegy.net/H/' style='text-decoration:underline'>iegy.net/H</a> وعلى <a href='https://apps.microsoft.com/detail/9n3l1r9qh525' style='text-decoration:underline'>Microsoft Store</a>، من غير إعلانات ولا اشتراك ولا حساب.",
+ "result":"<a href='https://iegy.net/H/' style='text-decoration:underline'>متصفح حصن</a> منشور مجانًا لأندرويد وويندوز على موقعه الرسمي <a href='https://iegy.net/H/' style='text-decoration:underline'>iegy.net/H</a> وعلى <a href='https://play.google.com/store/apps/details?id=net.iegy.hisn' style='text-decoration:underline'>Google Play</a> و<a href='https://apps.microsoft.com/detail/9n3l1r9qh525' style='text-decoration:underline'>Microsoft Store</a>، من غير إعلانات ولا اشتراك ولا حساب.",
  "stack":["Kotlin","Jetpack Compose","Material 3","WebView","Media3","Room","Android Keystore","Electron","TypeScript","React","GitHub Actions"],
 },
 {
@@ -544,11 +544,10 @@ DOWNLOADS = {
         "line":    "القرآن والتلاوة والتفاسير والأذكار والصلاة والقبلة والختمة والورد — تطبيق عربي متكامل بدون حسابات أو إعلانات.",
     },
     "hisn": {
-        # تحميل الـAPK من الموقع موقوف مؤقتًا (2026-12-31) لحد ما Google Play يفتح.
-        # لما يفتح: "play":"live" و"url":"https://play.google.com/store/apps/details?id=net.iegy.hisn"
+        # أندرويد من Google Play (نزل 2026-12-31). تحميل الـAPK من الموقع موقوف.
         # للرجوع للـAPK: امسح "play" و"url":"https://iegy.net/H/download/Hisn.apk"
-        "play":    "soon",
-        "url":     "https://iegy.net/H/#install",
+        "play":    "live",
+        "url":     "https://play.google.com/store/apps/details?id=net.iegy.hisn",
         "name":    "حصن",
         "version": "1.25.1",
         "size":    "12 ميجا",
