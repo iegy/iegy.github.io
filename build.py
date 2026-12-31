@@ -69,16 +69,27 @@ def svg(name):
 
 
 # ---------------------------------------------------------------- shared blocks
+def play_label(d):
+    """تطبيق على Google Play: "play":"soon" لحد ما الصفحة تفتح، وبعدها "play":"live" وurl = رابط المتجر."""
+    return "قريبًا على Google Play" if d["play"] == "soon" else "حمّله من Google Play ↗"
+
+
 def dl_attrs(d):
     """رابط متجر (زي Microsoft Store) بيفتح في تبويب جديد، والملفات بتتحمّل مباشرة."""
-    return 'target="_blank" rel="noopener"' if d.get("store") else 'download'
+    if d.get("play") == "soon":
+        return ''
+    return 'target="_blank" rel="noopener"' if d.get("store") or d.get("play") else 'download'
 
 
 def dl_label(d):
+    if d.get("play"):
+        return play_label(d)
     return "حمّله من Microsoft Store ↗" if d.get("store") else "حمّله مجانًا ⬇"
 
 
 def dl_info(d, android="أندرويد"):
+    if d.get("play"):
+        return f'{android}: {play_label(d).removesuffix(" ↗")}'
     ver = f'الإصدار {d["version"]}' if d.get("version") else ''
     size = d.get("size", "")
     plat = d.get("platform", android)
@@ -640,6 +651,9 @@ def case(p, prev, nxt):
                                 'ثم «تشغيل على أي حال» — المثبّت المباشر لسه من غير توقيع رقمي.</span>')
                 hero_btn = (f'<a href="{d["url"]}" class="btn btn-primary" download>'
                             f'حمّل {d["name"]} لأندرويد ⬇</a>\n      ' + win_btns)
+                if d.get("play"):
+                    hero_btn = f'<a href="{d["url"]}" class="btn btn-primary" {dl_attrs(d)}>{play_label(d)}</a>\n      ' + win_btns
+                    note = ''
                 note = (f'<br>ويندوز: الإصدار {w["version"]} · {w["size"]} · ويندوز 10 أو أحدث.'
                         + note + win_note)
         install_note = f'''    <div class="install-note">

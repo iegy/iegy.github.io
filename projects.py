@@ -544,7 +544,11 @@ DOWNLOADS = {
         "line":    "القرآن والتلاوة والتفاسير والأذكار والصلاة والقبلة والختمة والورد — تطبيق عربي متكامل بدون حسابات أو إعلانات.",
     },
     "hisn": {
-        "url":     "https://iegy.net/H/download/Hisn.apk",
+        # تحميل الـAPK من الموقع موقوف مؤقتًا (2026-12-31) لحد ما Google Play يفتح.
+        # لما يفتح: "play":"live" و"url":"https://play.google.com/store/apps/details?id=net.iegy.hisn"
+        # للرجوع للـAPK: امسح "play" و"url":"https://iegy.net/H/download/Hisn.apk"
+        "play":    "soon",
+        "url":     "https://iegy.net/H/#install",
         "name":    "حصن",
         "version": "1.25.1",
         "size":    "12 ميجا",
