@@ -201,6 +201,9 @@ def post_card(p):
       </article>'''
 
 
+# الأحدث الأول في كل القوايم (POSTS نفسها بترتيب الكتابة)
+LATEST = sorted(POSTS, key=lambda p: (p["date"], p["n"]), reverse=True)
+
 BLOG_PREVIEW = f'''<section class="section-alt">
   <div class="wrap">
     <div class="section-head reveal">
@@ -209,7 +212,7 @@ BLOG_PREVIEW = f'''<section class="section-alt">
       <p>مقالات في تصميم المواقع والتقنية والذكاء الاصطناعي — بنزوّدها بشكل دوري.</p>
     </div>
     <div class="stagger work-grid">
-''' + "\n".join(post_card(p) for p in POSTS[:3]) + '''
+''' + "\n".join(post_card(p) for p in LATEST[:3]) + '''
     </div>
     <div style="margin-top:32px">
       <a href="blog.html" class="btn btn-outline">كل المقالات ←</a>
@@ -736,14 +739,14 @@ def case(p, prev, nxt):
 
 
 def blog():
-    cards = "\n".join(post_card(p) for p in POSTS)
+    cards = "\n".join(post_card(p) for p in LATEST)
     fhtml = "\n".join('      <button class="filter" type="button" data-filter="%s" aria-pressed="%s">%s</button>'
                       % (k, "true" if k == "all" else "false", label) for k, label in BLOG_FILTERS)
     ld = {"@context": "https://schema.org", "@type": "Blog",
           "name": "مدونة محمد حسين", "url": SITE + "blog.html",
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"],
                         "url": SITE + f"blog-{p['slug']}.html",
-                        "datePublished": p["date"], "description": p["excerpt"]} for p in POSTS]}
+                        "datePublished": p["date"], "description": p["excerpt"]} for p in LATEST]}
 
     body = f'''
 <section>
@@ -774,10 +777,25 @@ def blog():
 
 def article(p, prev, nxt):
     tags = "".join('<span class="tag">%s</span>' % t for t in p["tags"])
-    related = [x for x in POSTS if x["slug"] != p["slug"] and x["cats"] == p["cats"]][:2]
+    related = [x for x in LATEST if x["slug"] != p["slug"] and x["cats"] == p["cats"]][:2]
     if len(related) < 2:
-        related += [x for x in POSTS if x["slug"] != p["slug"] and x not in related][:2 - len(related)]
+        related += [x for x in LATEST if x["slug"] != p["slug"] and x not in related][:2 - len(related)]
     relhtml = "\n".join(post_card(x) for x in related)
+    mine = "\n".join(work_card(next(x for x in PROJECTS if x["slug"] == s)) for s in p.get("projects", []))
+    if mine:
+        mine = f'''<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">MY WORK</div>
+      <h2>من مشاريعي</h2>
+    </div>
+    <div class="stagger work-grid">
+{mine}
+    </div>
+  </div>
+</section>
+
+'''
 
     nav = []
     if prev: nav.append(f'<a class="link-out" href="blog-{prev["slug"]}.html">→ {prev["title"]}</a>')
@@ -815,7 +833,7 @@ def article(p, prev, nxt):
   </div>
 </section>
 
-<section class="section-alt">
+{mine}<section class="section-alt">
   <div class="wrap">
     <div class="section-head reveal">
       <div class="eyebrow">KEEP READING</div>

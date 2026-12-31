@@ -10,7 +10,7 @@
     python3 compose_blog.py
 """
 from PIL import Image, ImageDraw, ImageFilter
-import cairosvg, io, os
+import cairosvg, io, os, sys
 from posts import POSTS
 
 OUT = "."
@@ -46,6 +46,12 @@ ICONS = {
  "bolt": '<path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5z"/>',
  "shield": '<path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6l8-3.5z"/>',
  "pulse": '<path d="M2.5 12h4.2l2-6 3.8 12 2-6h6.8"/>',
+ "browser": '<rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 9h18"/><circle cx="17.8" cy="6.8" r=".5"/><circle cx="15.8" cy="6.8" r=".5"/><path d="M12 11.2l3 1.2v2c0 1.6-1.2 2.6-3 3.2-1.800-.6-3-1.600-3-3.200v-2z"/>',
+ "store": '<path d="M5 8h14l1 12.500H4z"/><path d="M8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/><path d="M10.400 12.800v4.600l4-2.300z"/>',
+ "eye": '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.900"/>',
+ "swap": '<path d="M4 8.500h15M15.500 5l3.500 3.500-3.500 3.500M20 15.500H5M8.500 12L5 15.500 8.500 19"/>',
+ "arabic": '<path d="M20 6H9M20 10.700H4M20 15.400H11M20 20H6"/>',
+ "search": '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.300 15.300L21 21"/>',
  "sparkle": '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/>'
             '<path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
 }
@@ -84,7 +90,12 @@ def icon_png(name, color, px):
     return Image.open(io.BytesIO(png)).convert("RGBA")
 
 
+# python3 compose_blog.py            كل الأغلفة
+# python3 compose_blog.py slug slug  المقالات دي بس
+ONLY = sys.argv[1:]
 for p in POSTS:
+    if ONLY and p["slug"] not in ONLY:
+        continue
     slug, grad, icon = p["slug"], p["grad"], p["icon"]
     c1, c2 = GRADIENTS[grad]
 
